@@ -37,8 +37,33 @@ const POPUP_TABLE_CSS = `
   font-weight: 500;
   color: #555;
 }
+/* Translucent, so that deeper nesting levels get slightly darker */
 .leaflet-popup-content tr:nth-child(odd) > td {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: rgba(0, 0, 0, 0.03);
+}
+.leaflet-popup-content .array-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.leaflet-popup-content .array-value {
+  padding: 3px 0;
+  vertical-align: top;
+}
+.leaflet-popup-content .array-table > tbody > tr + tr > .array-value {
+  border-top: 1px solid #ddd;
+}
+.leaflet-popup-content .literal-language,
+.leaflet-popup-content .literal-datatype {
+  margin-left: 0.5em;
+  font-size: 0.85em;
+  color: #777;
+}
+.leaflet-popup-content .truncated-cell {
+  padding: 3px 8px;
+}
+.leaflet-popup-content .truncated-value {
+  font-style: italic;
+  color: #777;
 }
 `;
 
